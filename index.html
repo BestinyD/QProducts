@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ค้นหาสินค้า Q</title>
+<meta name="description" content="ค้นหารายชื่อสินค้าเกษตรที่ผ่านการรับรองมาตรฐาน สินค้า Q ตามชื่อสินค้า บริษัท ฟาร์ม หรือมาตรฐาน">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="q-logo-clear.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf7ee,#0e1814);--card:light-dark(#fff,#16202b);--ink:light-dark(#1b2430,#e6edf5);--mute:light-dark(#556478,#9fb0c3);--line:light-dark(#d5eadc,#26383a);
+--teal:light-dark(#17796a,#5cc9b5);--soft:light-dark(#dcf3ec,#123a33);--mark:light-dark(#ffe9a8,#5c4a12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif}
+h1,h2{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.3;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.top{padding-top:20px;padding-bottom:14px;display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px}.top h1{font-size:24px;flex:1}
+.link{border:0;background:none;color:var(--teal);min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+.search{position:relative}
+.search input{width:100%;height:56px;border:2px solid var(--teal);border-radius:14px;background:var(--card);padding:0 52px 0 50px;font-size:18px}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{position:absolute;left:16px;top:17px;width:22px;height:22px;color:var(--teal);pointer-events:none}
+#clr{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mute)}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;margin:6px 0 4px;align-items:end}
+.filters label{font-size:14px;color:var(--mute);display:grid;gap:2px}
+select{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;width:100%;font-size:16px;text-overflow:ellipsis}
+.filters .chk{display:flex;align-items:center;gap:8px;height:46px;color:var(--ink);font-size:16px;white-space:nowrap}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 14px;min-height:46px;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--teal);border-color:var(--teal);font-weight:600}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;color:var(--mute)}
+.list{list-style:none;margin:0 0 20px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.5fr);gap:4px 16px;align-items:center;width:100%;border:0;background:none;text-align:start;padding:10px 16px}
+.row:hover{background:var(--soft)}
+.row:focus-visible{outline-offset:-3px}
+.th{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.th img{width:34px;opacity:.35}
+.nm{font-weight:600;font-size:17px;display:block}
+small{color:var(--mute);font-size:14px;display:block}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.mt{padding:16px}.mt p{margin:4px 0}
+.empty{padding:44px 20px;text-align:center}
+footer{color:var(--mute);font-size:14px;padding:0 0 40px}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(600px,94vw);max-height:90vh;box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b1a2a99}
+.dh{display:flex;gap:10px;align-items:flex-start;padding:16px 12px 10px 20px;position:sticky;top:0;background:var(--card)}
+.dh h2{flex:1;font-size:21px;padding-top:6px}
+.x{width:44px;height:44px;border:0;background:none;font-size:20px;flex:none}
+.db{padding:0 20px 22px}
+.db>img{display:block;max-width:100%;max-height:46vh;margin:0 auto 16px;border-radius:10px}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:0}dt{color:var(--mute)}dd{margin:0}
+dd .link{min-height:0;padding:0;text-align:start;display:inline}
+@media(max-width:860px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{padding:0 14px}.top h1{font-size:20px}.row{grid-template-columns:64px minmax(0,1fr);padding:10px 12px}.th{grid-row:1/4;align-self:start}.tabs button{flex:1;padding:8px 4px}.dh h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><img src="q-logo-clear.png" alt=""><h1>ค้นหาสินค้า Q</h1><button class="link" id="about">สินค้า Q คืออะไร</button></header>
+<main>
+<div class="bar"><div class="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input id="q" type="search" autocomplete="off" aria-label="ค้นหา" placeholder="ชื่อสินค้า ยี่ห้อ บริษัท หรือจังหวัด"><button id="clr" aria-label="ล้างคำค้น" hidden>✕</button></div></div>
+<div class="filters" id="filters">
+<label>หมวด<select id="cat"></select></label><label>กลุ่ม<select id="grp"></select></label><label>มาตรฐาน<select id="std"></select></label><label>หน่วยรับรอง<select id="cert"></select></label>
+<label class="chk"><input type="checkbox" id="img">มีรูปสินค้า</label></div>
+<div class="tabs" role="tablist"><button role="tab" id="tP" aria-controls="out"></button><button role="tab" id="tM" aria-controls="out"></button></div>
+<div class="meta"><span id="cnt" role="status"></span><button class="link" id="reset" hidden>ล้างตัวกรอง</button></div>
+<div id="out" role="tabpanel"></div>
+</main>
+<footer>ข้อมูลจากภาคผนวก ค วิธีการสังเกตวัตถุดิบที่รับรองในโครงการฯ การรับรองอาจเปลี่ยนแปลงได้ ควรดูเครื่องหมาย Q บนฉลากหรือสอบถามหน่วยรับรองก่อนใช้อ้างอิง <a class="link" href="products-q.xlsx" download>ดาวน์โหลดไฟล์ Excel</a></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button class="x" aria-label="ปิด">✕</button></div><div class="db" id="dbody"></div></dialog>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ค้นหาแบบไม่สนวรรณยุกต์ ช่องว่าง ตัวพิมพ์ และเลขไทย/อารบิก
+const SKIP=/[\u0E47-\u0E4E\s.,()\-\/:&]/;
+function norm(s){let t='',map=[],am=0;s=String(s);for(let i=0;i<s.length;i++){let c=s[i];if(c==='\u0E4D'){am=1;continue}if(SKIP.test(c))continue;const n=c.charCodeAt(0);if(n>=0xE50&&n<=0xE59)c=String(n-0xE50);if(c==='\u0E32'&&am){c='\u0E33';am=0}if(c==='ฉ')c='ช';t+=c.toLowerCase();map.push(i)}return{t,map}}
+let terms=[];
+function hl(s){s=String(s);const {t,map}=norm(s),on=new Uint8Array(s.length);for(const w of terms){let p=-1;while((p=t.indexOf(w,p+1))>-1){let e=map[p+w.length-1]+1;while(e<s.length&&/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(s[e]))e++;on.fill(1,map[p],e)}}
+let o='',m=0;for(let i=0;i<s.length;i++){if(on[i]!==m){o+=m?'</mark>':'<mark>';m=on[i]}o+=esc(s[i])}return o+(m?'</mark>':'')}
+const STD=[['GAP',s=>s==='GAP'],['Organic Thailand',s=>s==='Organic Thailand'],['TAS / มกษ.',s=>/TAS|มกษ/.test(s)],['GMP / HACCP',s=>/GMP|HACCP/.test(s)],['โครงการเนื้อสัตว์อนามัย',s=>s==='โครงการเนื้อสัตว์อนามัย'],['โครงการไข่อนามัย',s=>s==='โครงการไข่อนามัย']];
+const blob=a=>a.map(x=>norm(x).t).join('|');
+PRODUCTS.forEach(p=>p.k=blob(['สินค้า Q',p.cat,p.grp,p.name,p.std,p.cert,...p.co]));
+MODERN.forEach(p=>p.k=blob(['สินค้า Q',p.side,p.sub,p.name,...p.items,...p.co]));
+const F=['cat','grp','std','cert'],st={tab:'P',q:'',cat:'',grp:'',std:'',cert:'',img:''};
+const uniq=a=>[...new Set(a)];
+const hit=p=>terms.every(w=>p.k.includes(w));
+const pass=(p,skip)=>(skip==='cat'||!st.cat||p.cat===st.cat)&&(skip==='grp'||!st.grp||p.grp===st.grp)&&(skip==='std'||!st.std||(STD.find(x=>x[0]===st.std)||[0,()=>0])[1](p.std))&&(skip==='cert'||!st.cert||p.cert===st.cert)&&(!st.img||p.img);
+function opts(id,vals,test){const base=PRODUCTS.filter(p=>hit(p)&&pass(p,id));
+$(id).innerHTML='<option value="">ทั้งหมด</option>'+vals.map(v=>[v,base.filter(p=>test(p,v)).length]).filter(x=>x[1]||x[0]===st[id]).map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n})</option>`).join('');$(id).value=st[id]}
+function render(){
+terms=st.q.split(/\s+/).map(s=>norm(s).t).filter(Boolean);
+const grpOK=PRODUCTS.filter(p=>!st.cat||p.cat===st.cat);
+opts('cat',uniq(PRODUCTS.map(p=>p.cat)),(p,v)=>p.cat===v);opts('grp',uniq(grpOK.map(p=>p.grp)),(p,v)=>p.grp===v);
+opts('std',STD.map(x=>x[0]),(p,v)=>STD.find(x=>x[0]===v)[1](p.std));opts('cert',uniq(PRODUCTS.map(p=>p.cert)),(p,v)=>p.cert===v);
+$('img').checked=!!st.img;$('clr').hidden=!st.q;
+const A=PRODUCTS.filter(p=>hit(p)&&pass(p)),B=MODERN.filter(hit),P=st.tab==='P',fl=F.some(f=>st[f])||st.img;
+$('tP').textContent=`รายการสินค้า (${A.length})`;$('tM').textContent=`โมเดิร์นเทรด (${B.length})`;
+$('tP').setAttribute('aria-selected',P);$('tM').setAttribute('aria-selected',!P);
+$('filters').hidden=!P;$('reset').hidden=!(P&&fl);
+$('cnt').textContent=P?`พบ ${A.length} จาก ${PRODUCTS.length} รายการ`:`พบ ${B.length} จาก ${MODERN.length} รายการ`;
+const L=P?A:B;
+$('out').innerHTML=!L.length?`<div class="list empty">ไม่พบรายการที่ตรงกัน ลองใช้คำที่สั้นลง${P&&fl?' หรือล้างตัวกรอง':''}${P&&B.length?`<br><button class="link" id="go">ดู ${B.length} รายการในโมเดิร์นเทรด</button>`:!P&&A.length?`<br><button class="link" id="go">ดู ${A.length} รายการในรายการสินค้า</button>`:''}</div>`
+:P?'<ul class="list">'+L.map(p=>`<li><button class="row" data-id="${p.id}">${p.img?`<img class="th" loading="lazy" src="img/${p.id}.webp" alt="">`:'<span class="th"><img src="q-logo-clear.png" alt=""></span>'}<span><span class="nm">${hl(p.name)}</span><small>${hl(p.cat)}${p.cat===p.grp?'':' · '+hl(p.grp)}</small></span><span>${hl(p.std)}<small>${hl(p.cert)}</small></span><span>${p.co.map(hl).join('<br>')}</span></button></li>`).join('')+'</ul>'
+:'<ul class="list">'+L.map(p=>`<li class="mt"><span class="nm">${p.name==='-'?hl(p.sub||p.side):hl(p.name)}${p.n?` ${p.n} รายการ`:''}</span><small>${hl(p.side)}${p.sub?' · '+hl(p.sub):''} · หน้า ${p.page}</small>${p.items[0]==='-'?'<p>ไม่มีรายการในเอกสาร</p>':`<p>${hl(p.items.join(', '))}</p><p><strong>${p.co.map(hl).join('<br>')}</strong></p>`}</li>`).join('')+'</ul>';
+const g=$('go');if(g)g.onclick=()=>set({tab:P?'M':'P'});
+const u=new URLSearchParams();for(const k in st)if(st[k]&&!(k==='tab'&&P))u.set(k,st[k]);
+try{history.replaceState(null,'',u.size?'#'+u:location.pathname+location.search)}catch(e){}
+}
+const set=o=>{Object.assign(st,o);render()};
+function load(){const u=new URLSearchParams(location.hash.slice(1));for(const k in st)st[k]=u.get(k)||(k==='tab'?'P':'');$('q').value=st.q;render()}
+$('q').oninput=e=>set({q:e.target.value});$('clr').onclick=()=>{$('q').value='';set({q:''});$('q').focus()};
+F.forEach(f=>$(f).onchange=e=>set(f==='cat'?{cat:e.target.value,grp:''}:{[f]:e.target.value}));
+$('img').onchange=e=>set({img:e.target.checked?'1':''});$('reset').onclick=()=>set({cat:'',grp:'',std:'',cert:'',img:''});
+$('tP').onclick=()=>set({tab:'P'});$('tM').onclick=()=>set({tab:'M'});
+function open(t,h){$('dt').textContent=t;$('dbody').innerHTML=h;$('dlg').showModal();$('dlg').scrollTop=0}
+$('out').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const p=PRODUCTS.find(x=>x.id==b.dataset.id);
+open(p.name,(p.img?`<img src="img/${p.id}.webp" alt="รูป ${esc(p.name)}">`:'')+`<dl><dt>บริษัท/ฟาร์ม</dt><dd>${p.co.map(c=>`<button class="link" data-co="${esc(c)}">${esc(c)}</button>`).join('<br>')}<small>แตะชื่อเพื่อดูสินค้าทั้งหมดของรายนี้</small></dd><dt>มาตรฐาน</dt><dd>${esc(p.std)}</dd><dt>หน่วยรับรอง</dt><dd>${esc(p.cert)}</dd><dt>หมวด</dt><dd>${esc(p.cat)}${p.cat===p.grp?'':' · '+esc(p.grp)}</dd><dt>ในเอกสาร</dt><dd>หน้า ${p.page} ลำดับ ${p.no}</dd></dl>`)};
+$('dbody').onclick=e=>{const c=e.target.dataset.co;if(!c)return;$('dlg').close();$('q').value=c;set({tab:'P',q:c,cat:'',grp:'',std:'',cert:'',img:''});scrollTo(0,0)};
+$('dlg').onclick=e=>{if(e.target===$('dlg')||e.target.closest('.x'))$('dlg').close()};
+$('about').onclick=()=>open('สินค้า Q คืออะไร',`<p>สินค้าเกษตรและอาหารที่มีกระบวนการผลิตทั้งระดับฟาร์มและการแปรรูปเป็นไปตามมาตรฐานสินค้าเกษตร ผ่านการตรวจรับรองจากหน่วยงานที่มีอำนาจหน้าที่ (CA) หรือหน่วยรับรอง (CB) และตามสอบไปยังแหล่งผลิตได้</p><p>สินค้าปศุสัตว์ที่ได้มาตรฐาน GAP ต้องได้รับการรับรองโครงการเนื้อสัตว์อนามัยจากกรมปศุสัตว์ด้วย</p><p><strong>เครื่องหมาย Organic Thailand</strong> รับรองปัจจัยการผลิต แหล่งการผลิต หรือผลิตภัณฑ์เกษตรอินทรีย์</p><p><strong>เครื่องหมาย Q</strong> มกอช. ออกให้กับหน่วยตรวจรับรองที่ผ่านมาตรฐาน ISO/IEC Guide 65 หรือ ISO/IEC 17065</p>`);
+addEventListener('hashchange',load);load();
+</script>
+</body>
+</html>
