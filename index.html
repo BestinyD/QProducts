@@ -21,7 +21,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-.top{padding-top:20px;padding-bottom:14px;display:flex;align-items:center;gap:12px}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;color:var(--teal);text-decoration:none}.home:hover{text-decoration:underline}
+.top{padding-top:4px;padding-bottom:14px;display:flex;align-items:center;gap:12px}
 .top img{width:46px;height:46px}.top h1{font-size:24px;flex:1}
 .link{border:0;background:none;color:var(--teal);min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
@@ -67,6 +68,7 @@ dd .link{min-height:0;padding:0;text-align:start;display:inline}
 </head>
 <body>
 <div class="wrap">
+<a class="home" href="https://bestinyd.github.io/MoacNPM/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>หน้าแรก</a>
 <header class="top"><img src="q-logo-clear.png" alt=""><h1>ค้นหาสินค้า Q</h1><button class="link" id="about">สินค้า Q คืออะไร</button></header>
 <main>
 <div class="bar"><div class="search">
